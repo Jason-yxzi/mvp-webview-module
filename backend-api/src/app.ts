@@ -2,6 +2,7 @@ import express from "express";
 import { requestContext } from "./shared/middleware/request-context.js";
 import { errorHandler, notFoundHandler } from "./shared/middleware/error-handler.js";
 import { authRouter } from "./modules/auth/auth-routes.js";
+import { meRouter } from "./modules/me/me-routes.js";
 import { ok } from "./shared/types/http.js";
 
 // 创建并配置后端 API 应用实例。
@@ -20,6 +21,8 @@ export function createApp() {
 
   // 挂载认证模块路由：/api/v1/auth/*
   app.use("/api/v1/auth", authRouter);
+  // 挂载“我的首页”模块路由：/api/v1/me/*
+  app.use("/api/v1/me", meRouter);
 
   // 兜底 404 与统一异常处理。
   app.use(notFoundHandler);
