@@ -71,9 +71,9 @@ async function loadSummary() {
 }
 
 // Recharge click handler:
-// MVP keeps route placeholder for next module implementation.
+// Navigate to recharge page module.
 function onRecharge() {
-  void router.push({ name: "tab-me", query: { action: "recharge-coming-soon" } });
+  void router.push({ name: "wallet-recharge" });
 }
 
 // Order status click handler:
@@ -122,4 +122,3 @@ h1 {
   color: #d03050;
 }
 </style>
-

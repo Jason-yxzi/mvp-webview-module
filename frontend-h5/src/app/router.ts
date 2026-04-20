@@ -3,6 +3,7 @@ import AuthBootstrapPage from "../pages/AuthBootstrapPage.vue";
 import TabLayoutPage from "../pages/TabLayoutPage.vue";
 import MePage from "../pages/MePage.vue";
 import PlaceholderTabPage from "../pages/PlaceholderTabPage.vue";
+import RechargePage from "../pages/RechargePage.vue";
 
 // Router config:
 // - /auth-debug: authentication debug page.
@@ -47,7 +48,11 @@ export const router = createRouter({
           component: MePage
         }
       ]
+    },
+    {
+      path: "/wallet/recharge",
+      name: "wallet-recharge",
+      component: RechargePage
     }
   ]
 });
-
