@@ -11,7 +11,11 @@
       :avatar-url="summary.userProfile.avatarUrl"
     />
 
-    <BalanceCard :balance-yuan="summary.wallet.balanceYuan" @recharge="onRecharge" />
+    <BalanceCard
+      :balance-yuan="summary.wallet.balanceYuan"
+      @recharge="onRecharge"
+      @withdraw="onWithdraw"
+    />
 
     <OrderStatusPanel :count="summary.orderStatusCount" @open-status="onOpenOrderStatus" />
 
@@ -70,14 +74,18 @@ async function loadSummary() {
   }
 }
 
-// Recharge click handler:
 // Navigate to recharge page module.
 function onRecharge() {
   void router.push({ name: "wallet-recharge" });
 }
 
+// Navigate to withdraw page module.
+function onWithdraw() {
+  void router.push({ name: "wallet-withdraw" });
+}
+
 // Order status click handler:
-// MVP keeps route placeholder for next order-list module implementation.
+// Keep placeholder until order list page is implemented.
 function onOpenOrderStatus(status: string) {
   void router.push({ name: "tab-me", query: { orderStatus: status } });
 }
@@ -122,3 +130,4 @@ h1 {
   color: #d03050;
 }
 </style>
+

@@ -2,7 +2,10 @@
   <section class="card">
     <div class="row">
       <h3>我的余额</h3>
-      <button class="ghost-btn" @click="$emit('recharge')">去充值</button>
+      <div class="actions">
+        <button class="ghost-btn" @click="$emit('recharge')">去充值</button>
+        <button class="ghost-btn outline" @click="$emit('withdraw')">去提现</button>
+      </div>
     </div>
     <p class="amount">¥ {{ balanceYuan }}</p>
     <p class="hint">一期仅展示余额，积分/优惠券后续扩展</p>
@@ -17,6 +20,7 @@ defineProps<{
 
 defineEmits<{
   recharge: [];
+  withdraw: [];
 }>();
 </script>
 
@@ -59,5 +63,14 @@ h3 {
   border-radius: 999px;
   padding: 6px 12px;
 }
-</style>
 
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.outline {
+  background: #fff;
+  border: 1px solid #ffd3d4;
+}
+</style>

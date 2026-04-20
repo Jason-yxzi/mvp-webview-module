@@ -4,6 +4,8 @@ import { errorHandler, notFoundHandler } from "./shared/middleware/error-handler
 import { authRouter } from "./modules/auth/auth-routes.js";
 import { meRouter } from "./modules/me/me-routes.js";
 import { rechargeRouter } from "./modules/recharge/recharge-routes.js";
+import { smsRouter } from "./modules/sms/sms-routes.js";
+import { withdrawRouter } from "./modules/withdraw/withdraw-routes.js";
 import { ok } from "./shared/types/http.js";
 
 // 创建并配置后端 API 应用实例。
@@ -26,6 +28,10 @@ export function createApp() {
   app.use("/api/v1/me", meRouter);
   // 挂载充值模块路由：/api/v1/recharge/*
   app.use("/api/v1/recharge", rechargeRouter);
+  // 挂载短信模块路由：/api/v1/sms/*
+  app.use("/api/v1/sms", smsRouter);
+  // 挂载提现模块路由：/api/v1/withdraw/*
+  app.use("/api/v1/withdraw", withdrawRouter);
 
   // 兜底 404 与统一异常处理。
   app.use(notFoundHandler);
